@@ -16,3 +16,12 @@
 - Content (quiz questions, puzzle photo, names) lives in `src/content.js`,
   copied from NumNum — if the two copies ever diverge, NumNum's is the
   original; do not sync changes back without Rajesh's ask.
+- Hub scope (Rajesh, 2026-12-06): the hub shows ONLY the four board games
+  (Chess, Catan, Ludo, Snakes & Ladders). The 15 little games are hidden via
+  `SHOW_LITTLE_GAMES = false` in `src/App.jsx` — code and routes stay in
+  place; flip the flag to bring them back.
+- Player counts (Rajesh, 2026-12-06): Catan, Ludo and Snakes & Ladders are
+  up-to-4-player games. The rules engines were already player-count generic
+  and tested at 4 players; `CoupleGameSetup` now leads with an explicit
+  "How many players?" selector (extra seats are Bot or Human). Catan keeps
+  its 3-player minimum. Chess stays 2-player.

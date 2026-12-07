@@ -43,10 +43,14 @@ const GAME_COMPONENTS = {
 
 const COUPLE_GAMES = [
   { id: 'couple-chess', title: 'Chess', emoji: '♟️', blurb: 'The classic game of kings, just the two of us.' },
-  { id: 'couple-catan', title: 'Catan', emoji: '🏝️', blurb: 'Settle the island, trade kindly (or not), race to 10 points.' },
-  { id: 'couple-ludo', title: 'Ludo', emoji: '🎲', blurb: 'The great race home, couple edition.' },
-  { id: 'couple-snakes', title: 'Snakes & Ladders', emoji: '🐍', blurb: 'Climb every ladder, dodge every snake.' },
+  { id: 'couple-catan', title: 'Catan', emoji: '🏝️', blurb: 'Settle the island, trade kindly (or not), race to 10 points. For 3–4 players, bots fill the extra seats.' },
+  { id: 'couple-ludo', title: 'Ludo', emoji: '🎲', blurb: 'The great race home, couple edition. Now for 2–4 players.' },
+  { id: 'couple-snakes', title: 'Snakes & Ladders', emoji: '🐍', blurb: 'Climb every ladder, dodge every snake. Now for 2–4 players.' },
 ]
+
+// The little games are hidden from the hub for now (Rajesh, 2026-12-06) —
+// the code and routes stay in place so they can be switched back on later.
+const SHOW_LITTLE_GAMES = false
 
 const LITTLE_GAMES = [
   { id: 'memory', title: 'Memory of Us', emoji: '🃏', blurb: 'Flip the cards and find every matching pair.' },
@@ -131,7 +135,8 @@ export default function App() {
 
   const ActiveGame = activeId ? GAME_COMPONENTS[activeId] : null
   const activeMeta = activeId ? ALL_GAMES.find((g) => g.id === activeId) : null
-  const doneCount = ALL_GAMES.filter((g) => completed[g.id]).length
+  const visibleGames = SHOW_LITTLE_GAMES ? ALL_GAMES : COUPLE_GAMES
+  const doneCount = visibleGames.filter((g) => completed[g.id]).length
 
   const renderCard = (game) => (
     <button
@@ -158,12 +163,12 @@ export default function App() {
         <div className="text-5xl" aria-hidden="true">🎮</div>
         <h1 className="font-display mt-3 text-4xl sm:text-5xl">Couple Games</h1>
         <p className="mx-auto mt-2 max-w-xl text-sm sm:text-base opacity-80">
-          A little arcade for two. The board games we play together, and the tiny
-          games made for us, all in one place.
+          A little arcade for two. The board games we play together, now with
+          room for two more at the table.
         </p>
         {!ActiveGame && (
           <p className="mt-3 text-sm font-semibold">
-            {doneCount} of {ALL_GAMES.length} finished
+            {doneCount} of {visibleGames.length} finished
           </p>
         )}
       </header>
@@ -201,12 +206,14 @@ export default function App() {
               {COUPLE_GAMES.map(renderCard)}
             </div>
           </section>
-          <section className="mt-10">
-            <h2 className="font-display text-2xl">Little games for us 💕</h2>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {LITTLE_GAMES.map(renderCard)}
-            </div>
-          </section>
+          {SHOW_LITTLE_GAMES && (
+            <section className="mt-10">
+              <h2 className="font-display text-2xl">Little games for us 💕</h2>
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {LITTLE_GAMES.map(renderCard)}
+              </div>
+            </section>
+          )}
         </main>
       )}
 
