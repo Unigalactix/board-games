@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcade — Board Games</title>
+<meta name="description" content="The Arcade Zone: Dino Jump, Snake, Tetris, Pong, Breakout and Space Shooter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body class="playground-page">
+<h1>🕹️ Arcade Zone</h1>
+<p>Six tiny classics — Dino Jump, Snake, Tetris, Pong, Breakout and Space Shooter. Pick one and play.</p>
+<button id="gamesButton" class="playground-launch" type="button">Open the Arcade</button>
+<a class="playground-back" href="../index.html">← Back to Board Games</a>
+    <!-- Arcade Game Modal -->
+    <div id="gameModal" class="game-modal" style="display: none;">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2><i class="fa fa-gamepad"></i> Arcade Zone</h2>
+                <button type="button" class="game-close-btn" aria-label="Close arcade"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+
+            <div class="game-modal-body">
+
+                <!-- 1. Game Selection Menu -->
+                <div id="gameSelection" class="game-selection-container">
+                    <div class="game-grid">
+                        <!-- Dino -->
+                        <div class="game-card" data-game="dino">
+                            <div class="game-icon">🦕</div>
+                            <h3>Dino Jump</h3>
+                            <p>Jump to survive!</p>
+                            <button class="select-game-btn">Play</button>
+                        </div>
+                        <!-- Snake -->
+                        <div class="game-card" data-game="snake">
+                            <div class="game-icon">🐍</div>
+                            <h3>Snake</h3>
+                            <p>Grow longer!</p>
+                            <button class="select-game-btn">Play</button>
+                        </div>
+                        <!-- Tetris -->
+                        <div class="game-card" data-game="tetris">
+                            <div class="game-icon">🧱</div>
+                            <h3>Tetris</h3>
+                            <p>Stack blocks!</p>
+                            <button class="select-game-btn">Play</button>
+                        </div>
+                        <!-- Pong -->
+                        <div class="game-card" data-game="pong">
+                            <div class="game-icon">🏓</div>
+                            <h3>Pong</h3>
+                            <p>Classic Tennis!</p>
+                            <button class="select-game-btn">Play</button>
+                        </div>
+                        <!-- Breakout -->
+                        <div class="game-card" data-game="breakout">
+                            <div class="game-icon">⚡</div>
+                            <h3>Breakout</h3>
+                            <p>Smash bricks!</p>
+                            <button class="select-game-btn">Play</button>
+                        </div>
+                        <!-- Space -->
+                        <div class="game-card" data-game="space">
+                            <div class="game-icon">🚀</div>
+                            <h3>Space Shooter</h3>
+                            <p>Blast asteroids!</p>
+                            <button class="select-game-btn">Play</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Instructions & Gameplay Side-by-Side Container -->
+                <div class="game-layout-container">
+
+                    <!-- Instructions Screen -->
+                    <div id="gameInstructionsScreen" style="display:none;">
+                        <h2 id="instructionGameTitle">Game Title</h2>
+                        <div id="instructionGameIcon" class="instruction-icon"></div>
+                        <div id="instructionText"></div>
+
+                        <div class="difficulty-selection">
+                            <button class="difficulty-btn" data-speed="slow">Easy</button>
+                            <button class="difficulty-btn" data-speed="normal">Normal</button>
+                            <button class="difficulty-btn" data-speed="fast">Hard</button>
+                        </div>
+
+                        <div class="game-actions">
+                            <button id="startGameBtn" disabled>Start Game</button>
+                            <button id="backToGamesBtn">Back to Games</button>
+                        </div>
+                    </div>
+
+                    <!-- Game Container -->
+                    <div id="gameContainer" style="display:none;">
+                        <div class="game-header-bar">
+                            <button id="backToMenu"><i class="fa fa-arrow-left"></i> Menu</button>
+                            <h3 id="currentGameTitle">Game</h3>
+                            <div class="score-display">Score: <span id="gameScore">0</span></div>
+                            <span id="fullscreenCloseBtn" class="fullscreen-close">&times;</span>
+                        </div>
+
+                        <div class="canvas-wrapper">
+                            <canvas id="gameCanvas"></canvas>
+
+                            <!-- Overlay for Game Over -->
+                            <div id="gameOverOverlay" style="display: none;">
+                                <div class="game-over-content">
+                                    <h2>Game Over</h2>
+                                    <p>Your Score: <span id="finalScore">0</span></p>
+                                    <button id="restartGameBtn">Play Again</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="gameInstructions" class="quick-instructions"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="multi-games.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.initMultiGames) window.initMultiGames();
+    var btn = document.getElementById('gamesButton');
+    if (btn) btn.click();
+  });
+</script>
+</body>
+</html>

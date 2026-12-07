@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Quiz — Board Games</title>
+<meta name="description" content="Tech quizzes on Python, Java, C, HTML, Linux, PowerShell, GitHub and Verilog, plus a speed typing test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body class="playground-page">
+<h1>💻 Tech Quiz</h1>
+<p>Quick-fire quizzes on Python, Java, C, HTML, Linux, PowerShell, GitHub and Verilog — and a speed typing test.</p>
+<button id="techGamesButton" class="playground-launch" type="button">Start the Quiz</button>
+<a class="playground-back" href="../index.html">← Back to Board Games</a>
+<script src="tech-games.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.initTechGames) window.initTechGames();
+    var btn = document.getElementById('techGamesButton');
+    if (btn) btn.click();
+  });
+</script>
+</body>
+</html>
