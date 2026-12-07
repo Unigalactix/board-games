@@ -38,3 +38,12 @@
 - Every game screen carries a "How to play" section
   (`src/components/HowToPlay.jsx`) and the online setup explains how
   rooms work — keep instructions in sync when rules or flows change.
+- The Playground (moved here from the portfolio homepage, 2026-12-06):
+  `public/playground/` holds the Tech Quiz (`tech-quiz.html` +
+  `tech-games.js`) and the Arcade (`arcade.html` + `multi-games.js` +
+  the extracted `#gameModal` markup), styled by `playground.css` (the
+  portfolio's tech-games.css plus its celestial modal theme). They are
+  standalone static pages, not React routes; the hub links to them from
+  its Playground section, and rajeshkodaganti.com's Playground buttons
+  are now shortcuts to these pages. The portfolio copies of the JS/CSS
+  were deleted — this repo is the source of truth for both.
