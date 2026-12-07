@@ -23,8 +23,18 @@
 - Deployment: `npm run build`, then publish `dist/` on the `gh-pages`
   branch (GitHub Pages serves from that branch). `vite.config.js` base is
   `/board-games/` and must match the repo name.
-- Online multiplayer (rooms across devices) is a planned direction, not
-  yet built: the intended design is host-authoritative state sync over
-  WebRTC (PeerJS), since the match state is already centralised and
-  serialisable. GitHub Pages is static hosting and cannot run rooms by
-  itself.
+- Online multiplayer (built 2026-12-06): rooms across devices over
+  WebRTC via PeerJS's free cloud broker (`src/online/`). The host is
+  authoritative — `protocol.js` owns the room (lobby, seats, turn
+  validation, bot takeover when a guest leaves), game specifics live in
+  `gameConfigs.js` (createMatch / currentSeat / canAct / applyAction /
+  botAction / redact). Catan state is redacted per guest before broadcast
+  (hands, development cards and deck stay hidden; full state only once
+  the game ends). Room ids are `boardgames-v1-<4-letter code>` on the
+  broker. Known limits: the host must keep the room page open (host
+  leaving ends the game), no reconnects or saved online games, chess has
+  no bots and freezes if a player leaves. The protocol is covered by
+  `protocol.test.js` over an in-memory transport.
+- Every game screen carries a "How to play" section
+  (`src/components/HowToPlay.jsx`) and the online setup explains how
+  rooms work — keep instructions in sync when rules or flows change.

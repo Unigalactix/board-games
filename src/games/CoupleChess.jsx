@@ -42,13 +42,18 @@ function namedResult(result, names) {
   return result.replace(/^(White|Black)/, (side) => `${names[side === 'White' ? 'w' : 'b']} (${side})`)
 }
 
-export default function CoupleChess() {
+export default function CoupleChess({ online = null }) {
   const play = useSound()
-  const [match, setMatch, storageError] = useLocalMatch('chess', { moves: [], result: null }, 1, isChessMatch)
-  const [names, setNames] = useState(readNames)
+  const [localMatch, setMatch, storageError] = useLocalMatch('chess', { moves: [], result: null }, 1, isChessMatch)
+  const match = online ? (online.match ?? { moves: [], result: null }) : localMatch
+  const [localNames, setNames] = useState(readNames)
+  const names = online
+    ? { w: online.names?.[0] || 'Player 1', b: online.names?.[1] || 'Player 2' }
+    : localNames
+  const mySide = online ? (online.myIndex === 0 ? 'w' : 'b') : null
   useEffect(() => {
-    try { localStorage.setItem(NAMES_KEY, JSON.stringify(names)) } catch { /* private mode */ }
-  }, [names])
+    try { localStorage.setItem(NAMES_KEY, JSON.stringify(localNames)) } catch { /* private mode */ }
+  }, [localNames])
   const [selected, setSelected] = useState(null)
   const [promotion, setPromotion] = useState(null)
   const [dialog, setDialog] = useState(null)
@@ -87,6 +92,21 @@ export default function CoupleChess() {
 
   const selectSquare = (square) => {
     if (finished || promotion || dialog) return
+    if (online) {
+      if (game.turn() !== mySide) return
+      const piece = game.get(square)
+      if (!selected) {
+        if (piece?.color === mySide) { setSelected(square); play('click') }
+        return
+      }
+      if (piece?.color === mySide) { setSelected(square); play('click'); return }
+      const choices = game.moves({ square: selected, verbose: true }).filter((move) => move.to === square)
+      if (!choices.length) { play('error'); setSelected(null); return }
+      online.dispatch({ type: 'move', move: { from: selected, to: square, promotion: 'q' } })
+      setSelected(null)
+      play('click')
+      return
+    }
     const piece = game.get(square)
 
     if (!selected) {
@@ -124,16 +144,16 @@ export default function CoupleChess() {
       {storageError && <p role="alert" className="mb-4 text-sm text-wine">{storageError}</p>}
       <div className="flex flex-wrap items-center justify-between gap-3 text-left">
         <div>
-          <p className="editorial-label">Local match</p>
+          <p className="editorial-label">{online ? 'Online match' : 'Local match'}</p>
           <p className="mt-1 font-display text-2xl text-ink" role="status">{namedResult(match.result, names) || statusFor(game, names)}</p>
         </div>
         <div className="flex items-center gap-2">
           <button className="icon-button" title="Flip board" aria-label="Flip board" onClick={() => setFlipped(!flipped)}>
             <RefreshCw size={18} aria-hidden="true" />
           </button>
-          <button onClick={() => setDialog('restart')} className="icon-button" aria-label="Restart chess match" title="Restart match">
+          {!online && <button onClick={() => setDialog('restart')} className="icon-button" aria-label="Restart chess match" title="Restart match">
             <RotateCcw size={18} aria-hidden="true" />
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -149,12 +169,12 @@ export default function CoupleChess() {
               <PlayerAvatar player={seat} size={38} decorative />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold text-ink">
-                  <input
+                  {online ? seat.name : <input
                     value={seat.name}
                     onChange={(event) => setNames((current) => ({ ...current, [seat.side]: event.target.value }))}
                     aria-label={`${seat.sideLabel} player's name`}
                     className="w-28 rounded border border-transparent bg-transparent px-1 font-bold text-ink hover:border-[#e4dde0] focus:border-[#8f4058]"
-                  /> · {seat.sideLabel}
+                  />} · {seat.sideLabel}
                   {active && <span className="ml-2 text-[11px] font-bold uppercase tracking-wider" style={{ color: seat.color }}>To move</span>}
                   {lead > 0 && <span className="ml-2 text-[11px] font-bold uppercase tracking-wider text-muted">+{lead}</span>}
                 </p>
@@ -202,16 +222,22 @@ export default function CoupleChess() {
         </div>
       </div>
 
-      <p className="mt-4 text-xs text-muted">Select a piece, then choose one of its marked legal squares.</p>
+      <p className="mt-4 text-xs text-muted">{online && !finished && game.turn() !== mySide ? `Waiting for ${names[game.turn()]} to move…` : 'Select a piece, then choose one of its marked legal squares.'}</p>
+      {online && !finished && match.offerBy !== null && match.offerBy !== undefined && (
+        match.offerBy === online.myIndex
+          ? <p role="status" className="mt-3 text-sm text-muted">You offered a draw — waiting for your opponent…</p>
+          : <div className="mt-3 flex flex-wrap items-center justify-center gap-2"><span className="text-sm font-semibold text-ink">{match.offerBy === 0 ? names.w : names.b} offers a draw.</span><button className="btn" onClick={() => online.dispatch({ type: 'accept-draw' })}>Accept draw</button><button className="btn-ghost" onClick={() => online.dispatch({ type: 'decline-draw' })}>Decline</button></div>
+      )}
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         <button className="btn-ghost" disabled={finished} onClick={() => setDialog('resign')}><Flag size={17} />Resign</button>
-        <button className="btn-ghost" disabled={finished || match.moves.length < 2} onClick={() => setDialog('draw')}><Handshake size={17} />Offer draw</button>
-        {!finished && (game.isThreefoldRepetition() || game.isDrawByFiftyMoves()) && <button className="btn" onClick={() => setMatch({ ...match, result: 'Draw claimed' }, match)}>Claim draw</button>}
+        <button className="btn-ghost" disabled={finished || match.moves.length < 2} onClick={() => online ? online.dispatch({ type: 'offer-draw' }) : setDialog('draw')}><Handshake size={17} />Offer draw</button>
+        {!finished && (game.isThreefoldRepetition() || game.isDrawByFiftyMoves()) && <button className="btn" onClick={() => online ? online.dispatch({ type: 'claim-draw' }) : setMatch({ ...match, result: 'Draw claimed' }, match)}>Claim draw</button>}
       </div>
       <details className="mt-5 text-left"><summary>Move history</summary><ol className="mt-2 grid grid-cols-2 gap-1 text-sm">{match.moves.map((move, index) => <li key={index}>{Math.floor(index / 2) + 1}{index % 2 ? '...' : '.'} {move}</li>)}</ol></details>
       <Modal open={!!promotion} onClose={() => setPromotion(null)}><h2 className="font-display text-2xl">Promote pawn</h2><div className="mt-5 flex gap-3">{[['q', 'Queen'], ['r', 'Rook'], ['b', 'Bishop'], ['n', 'Knight']].map(([piece, name]) => <button key={piece} className="btn-ghost text-3xl" aria-label={`Promote to ${name}`} title={name} onClick={() => commitMove({ ...promotion, promotion: piece })}>{PIECES[`${game.turn()}${piece}`]}</button>)}</div></Modal>
       <Modal open={!!dialog} onClose={() => setDialog(null)}><h2 className="font-display text-2xl">{dialog === 'restart' ? 'Start a new match?' : dialog === 'resign' ? 'Resign this match?' : 'Does your opponent accept the draw?'}</h2><div className="mt-5 flex gap-3"><button className="btn-ghost" onClick={() => setDialog(null)}>Cancel</button><button className="btn" onClick={() => {
         if (dialog === 'restart') restart()
+        else if (online && dialog === 'resign') { online.dispatch({ type: 'resign' }); setDialog(null) }
         else { setMatch({ ...match, result: dialog === 'draw' ? 'Draw by agreement' : `${game.turn() === 'w' ? 'Black' : 'White'} wins by resignation` }, match); setDialog(null) }
       }}>Confirm</button></div></Modal>
     </div>

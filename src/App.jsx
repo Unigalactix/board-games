@@ -18,6 +18,10 @@ import Ludo from './games/Ludo'
 import CoupleCatan from './games/CoupleCatan'
 import SnakesAndLadders from './games/SnakesAndLadders'
 import CoupleChess from './games/CoupleChess'
+import HowToPlay from './components/HowToPlay'
+import { useRoom } from './online/useRoom.js'
+import { GAME_CONFIGS } from './online/gameConfigs.js'
+import { OnlineSetup, OnlineLobby, OnlineClosed } from './online/OnlinePanel.jsx'
 
 const GAME_COMPONENTS = {
   memory: MemoryMatch,
@@ -194,7 +198,7 @@ export default function App() {
             </div>
           ) : (
             <div className="game-shell surface rounded-2xl p-5 sm:p-8">
-              <ActiveGame onComplete={handleComplete(activeId)} />
+              <GameScreen gameId={activeId} onComplete={handleComplete(activeId)} />
             </div>
           )}
         </main>
@@ -204,6 +208,24 @@ export default function App() {
             <h2 className="font-display text-2xl">For two players 💑</h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {COUPLE_GAMES.map(renderCard)}
+            </div>
+          </section>
+          <section className="mt-10">
+            <h2 className="font-display text-2xl">The Playground 🕹️</h2>
+            <p className="mt-1 text-sm opacity-80">Moved here from the portfolio — the quiz and the arcade now live with the games.</p>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <a href={`${import.meta.env.BASE_URL}playground/tech-quiz.html`} className="surface group relative rounded-2xl p-5 text-left transition hover:-translate-y-0.5 block no-underline">
+                <div className="text-4xl" aria-hidden="true">💻</div>
+                <h3 className="font-display mt-3 text-xl">Tech Quiz</h3>
+                <p className="mt-1 text-sm opacity-80">Quick-fire quizzes on Python, Java, C, HTML, Linux, PowerShell, GitHub and Verilog — plus a speed typing test.</p>
+                <span className="mt-3 inline-block text-sm font-semibold">Play →</span>
+              </a>
+              <a href={`${import.meta.env.BASE_URL}playground/arcade.html`} className="surface group relative rounded-2xl p-5 text-left transition hover:-translate-y-0.5 block no-underline">
+                <div className="text-4xl" aria-hidden="true">🕹️</div>
+                <h3 className="font-display mt-3 text-xl">Arcade</h3>
+                <p className="mt-1 text-sm opacity-80">Six tiny classics: Dino Jump, Snake, Tetris, Pong, Breakout and Space Shooter.</p>
+                <span className="mt-3 inline-block text-sm font-semibold">Play →</span>
+              </a>
             </div>
           </section>
           {SHOW_LITTLE_GAMES && (
@@ -220,6 +242,56 @@ export default function App() {
       <footer className="mt-14 text-center text-xs opacity-60">
         Made with 💗 for game night.
       </footer>
+    </div>
+  )
+}
+
+function GameScreen({ gameId, onComplete }) {
+  const [mode, setMode] = useState('local')
+  const room = useRoom(gameId)
+  const Game = GAME_COMPONENTS[gameId]
+  const canOnline = gameId in GAME_CONFIGS
+
+  const switchMode = (next) => {
+    if (next === 'local') room.leave()
+    setMode(next)
+  }
+
+  const online = mode === 'online' && room.phase === 'playing' && room.match
+    ? { match: room.match, myIndex: room.myIndex, dispatch: room.dispatch, names: room.roster.map((entry) => entry.name) }
+    : null
+
+  return (
+    <div>
+      {canOnline && (
+        <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Play mode">
+          <button type="button" className={mode === 'local' ? 'btn' : 'btn-ghost'} onClick={() => switchMode('local')}>On this device</button>
+          <button type="button" className={mode === 'online' ? 'btn' : 'btn-ghost'} onClick={() => switchMode('online')}>Online room</button>
+          {mode === 'online' && room.phase === 'playing' && (
+            <span className="text-sm text-muted">Room <strong className="tracking-[.2em] text-ink">{room.code}</strong> · you are seat {(room.myIndex ?? 0) + 1}</span>
+          )}
+        </div>
+      )}
+      {mode === 'local' || !canOnline ? (
+        <Game onComplete={onComplete} />
+      ) : room.phase === 'lobby' ? (
+        <OnlineLobby room={room} />
+      ) : room.phase === 'closed' ? (
+        <OnlineClosed room={room} />
+      ) : room.phase === 'playing' ? (
+        room.match ? (
+          <div>
+            {room.match.notice && <p role="status" className="mb-4 rounded-lg border px-3 py-2 text-sm text-muted">{room.match.notice}</p>}
+            <Game onComplete={onComplete} online={online} />
+            <button type="button" className="btn-ghost mt-5" onClick={room.leave}>Leave room</button>
+          </div>
+        ) : (
+          <p role="status" className="text-sm text-muted">Starting the game…</p>
+        )
+      ) : (
+        <OnlineSetup room={room} />
+      )}
+      <HowToPlay gameId={gameId} />
     </div>
   )
 }

@@ -98,8 +98,9 @@ function Island({ match, action, send, zoom, enabled }) {
   </div>
 }
 
-export default function CoupleCatan() {
-  const [match, setMatch, storageError] = useLocalMatch('catan', null, 3, isCatanMatch)
+export default function CoupleCatan({ online = null }) {
+  const [localMatch, setMatch, storageError] = useLocalMatch('catan', null, 3, isCatanMatch)
+  const match = online ? online.match : localMatch
   const [revealed, setRevealed] = useState(null)
   const [action, setAction] = useState(null)
   const [zoom, setZoom] = useState(1)
@@ -108,22 +109,31 @@ export default function CoupleCatan() {
   const [restart, setRestart] = useState(false)
   const privacyKey = match ? `${match.turn}-${actor(match)}-${match.phase === 'offer' ? 'offer' : match.phase === 'discard' ? 'discard' : 'turn'}` : null
   const send = (move) => {
+    if (online) {
+      if (restart) return
+      online.dispatch(move)
+      setAction(null)
+      return
+    }
     if (revealed !== privacyKey || restart || match.players[actor(match)].isBot) return
     setMatch((current) => act(current, { ...move, actor: actor(match) }), match)
     setAction(null)
   }
 
   useEffect(() => {
+    if (online) return
     if (!match || match.winner !== null || !match.players[actor(match)].isBot || restart) return
     const timer = setTimeout(() => setMatch((current) => act(current, botAction(current)), match), 700)
     return () => clearTimeout(timer)
-  }, [match, restart])
+  }, [match, restart, online])
 
-  if (!match) return <CoupleGameSetup minPlayers={3} defaultBots={2} error={storageError} onStart={(players) => { setMatch(newMatch(players)); setZoom(1); setAction(null); setRevealed(null) }} />
+  if (!match) return online
+    ? <p role="status" className="text-sm text-muted">Waiting for the game to start…</p>
+    : <CoupleGameSetup minPlayers={3} defaultBots={2} error={storageError} onStart={(players) => { setMatch(newMatch(players)); setZoom(1); setAction(null); setRevealed(null) }} />
 
   const player = match.players[actor(match)]
   const hand = match.hands[actor(match)]
-  const visible = revealed === privacyKey && !player.isBot
+  const visible = online ? actor(match) === online.myIndex : revealed === privacyKey && !player.isBot
   const canAct = visible && match.winner === null && !restart
   const canBuild = canAct && match.phase === 'build'
   const rate = tradeRate(match, match.current, tradeFrom)
@@ -135,7 +145,7 @@ export default function CoupleCatan() {
     {storageError && <p role="alert" className="mb-4 text-sm text-wine">{storageError}</p>}
     <header className="catan-header">
       <div><span className="catan-eyebrow">Our island</span><h2 role="status">{phaseLabel}</h2><span className="catan-edition">Base game</span></div>
-      <div className="catan-header-actions"><Die value={match.dice?.[0]} /><Die value={match.dice?.[1]} /><button className="icon-button" title="New match" aria-label="New match" onClick={() => setRestart(true)}><RotateCcw size={18} /></button></div>
+      <div className="catan-header-actions"><Die value={match.dice?.[0]} /><Die value={match.dice?.[1]} />{!online && <button className="icon-button" title="New match" aria-label="New match" onClick={() => setRestart(true)}><RotateCcw size={18} /></button>}</div>
     </header>
     <div className="catan-layout">
       <div className="catan-island">
@@ -163,8 +173,10 @@ export default function CoupleCatan() {
         <details className="catan-log"><summary>Turn log</summary><ol>{match.log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol></details>
       </aside>
     </div>
-    {!visible && !player.isBot && match.winner === null && <section className="my-6 border-y py-5 text-center"><PlayerAvatar player={player} decorative /><h3 className="mt-2 font-display text-2xl">Pass to {player.name}</h3><button className="btn mt-3" onClick={() => setRevealed(privacyKey)}>Ready, reveal my hand</button></section>}
-    {visible && <><button className="btn-ghost mt-5" onClick={() => setRevealed(null)}>Hide hand</button><section className="catan-hand" aria-label={`${player.name}'s resources`}>
+    {!visible && !player.isBot && match.winner === null && (online
+      ? <section className="my-6 border-y py-5 text-center"><PlayerAvatar player={player} decorative /><h3 className="mt-2 font-display text-2xl">Waiting for {player.name}…</h3><p className="mt-1 text-sm text-muted">Their hand stays hidden on your screen.</p></section>
+      : <section className="my-6 border-y py-5 text-center"><PlayerAvatar player={player} decorative /><h3 className="mt-2 font-display text-2xl">Pass to {player.name}</h3><button className="btn mt-3" onClick={() => setRevealed(privacyKey)}>Ready, reveal my hand</button></section>)}
+    {visible && <>{!online && <button className="btn-ghost mt-5" onClick={() => setRevealed(null)}>Hide hand</button>}<section className="catan-hand" aria-label={`${player.name}'s resources`}>
       <div className="catan-section-heading"><h3 className="catan-eyebrow">{player.name}'s hand</h3><span>{Object.values(hand).reduce((total, value) => total + value, 0)} cards</span></div>
       <div className="catan-resource-cards">{RESOURCES.map((resource) => <div key={resource} className="catan-resource-card" style={{ '--terrain': TERRAIN_COLORS[resource] }} title={`${RESOURCE_LABELS[resource]}: ${hand[resource]}`} aria-label={`${hand[resource]} ${RESOURCE_LABELS[resource]}`}>
         <ResourceSticker resource={resource} width="64" height="64" /><strong>{hand[resource]}</strong>
