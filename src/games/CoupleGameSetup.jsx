@@ -13,13 +13,14 @@ export default function CoupleGameSetup({ description, onStart, minPlayers = 2, 
   const [seatTypes, setSeatTypes] = useState(() =>
     Array.from({ length: MAX_PLAYERS - 2 }, (_, index) => (index < defaultBots ? 'bot' : 'bot')),
   )
+  const [names, setNames] = useState(['Player 1', 'Player 2'])
 
   const extraSeats = count - 2
 
   const start = () => {
     const players = [
-      { id: 'rajesh', name: 'Rajesh', color: PLAYER_COLORS[0], isBot: false },
-      { id: 'neha', name: 'Neha', color: PLAYER_COLORS[1], isBot: false },
+      { id: 'player-1', name: names[0].trim() || 'Player 1', color: PLAYER_COLORS[0], isBot: false },
+      { id: 'player-2', name: names[1].trim() || 'Player 2', color: PLAYER_COLORS[1], isBot: false },
       ...seatTypes.slice(0, extraSeats).map((type, index) => ({
         id: `guest-${index + 1}`,
         name: `${type === 'bot' ? 'Bot' : 'Guest'} ${index + 1}`,
@@ -36,12 +37,18 @@ export default function CoupleGameSetup({ description, onStart, minPlayers = 2, 
       {error && <p role="alert" className="mt-4 text-sm text-wine">{error}</p>}
 
       <div className="mt-7 grid gap-3 sm:grid-cols-2">
-        {['Rajesh', 'Neha'].map((name, index) => (
-          <div key={name} className="surface flex items-center gap-3 rounded-lg p-4 text-left">
-            <PlayerAvatar player={{ id: name.toLowerCase(), name, color: PLAYER_COLORS[index] }} decorative />
-            <span>
-              <span className="block text-sm font-bold text-ink">{name}</span>
-              <span className="text-xs text-muted">playing together</span>
+        {names.map((name, index) => (
+          <div key={index} className="surface flex items-center gap-3 rounded-lg p-4 text-left">
+            <PlayerAvatar player={{ id: `player-${index + 1}`, name: name.trim() || `Player ${index + 1}`, color: PLAYER_COLORS[index] }} decorative />
+            <span className="flex-1">
+              <input
+                value={name}
+                onChange={(event) => setNames((current) => current.map((n, i) => (i === index ? event.target.value : n)))}
+                aria-label={`Player ${index + 1} name`}
+                placeholder={`Player ${index + 1}`}
+                className="w-full rounded border border-transparent bg-transparent text-sm font-bold text-ink hover:border-[#e4dde0] focus:border-[#8f4058]"
+              />
+              <span className="block text-xs text-muted">playing together</span>
             </span>
           </div>
         ))}

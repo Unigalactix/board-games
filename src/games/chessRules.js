@@ -5,7 +5,7 @@ export function isChessMatch(match) {
   if (!isRecord(match) || !Array.isArray(match.moves) || !match.moves.every(move => typeof move === 'string')) return false
   const result = chessResult(restoreChess(match.moves))
   return match.result === null || match.result === result || [
-    'Draw claimed', 'Draw by agreement', 'Neha wins by resignation', 'Rajesh wins by resignation',
+    'Draw claimed', 'Draw by agreement', 'White wins by resignation', 'Black wins by resignation',
   ].includes(match.result)
 }
 
@@ -29,7 +29,7 @@ export function repetitionCount(game) {
 }
 
 export function chessResult(game) {
-  if (game.isCheckmate()) return `${game.turn() === 'w' ? 'Neha' : 'Rajesh'} wins by checkmate`
+  if (game.isCheckmate()) return `${game.turn() === 'w' ? 'Black' : 'White'} wins by checkmate`
   if (game.isStalemate()) return 'Draw by stalemate'
   if (game.isInsufficientMaterial()) return 'Draw by insufficient material'
   if (repetitionCount(game) >= 5) return 'Draw by fivefold repetition'

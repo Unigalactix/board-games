@@ -98,19 +98,19 @@ export const stickerCollection = stickerPages.flatMap((page) => page.stickers)
 
 const handwrittenLetter = {
   date: 'October 21, 2026 · 11:47 AM PDT (added)',
-  title: 'Hi Neha,',
+  title: 'Hi Player 2,',
   body: '',
   image: 'assets/letters/hi-neha-october-21.png',
-  imageAlt: 'A handwritten love letter to Neha, promising love through her darkest times and a silly, loving, caring person by her side. It ends with “I love you.”',
+  imageAlt: 'A handwritten love letter to Player 2, promising love through her darkest times and a silly, loving, caring person by her side. It ends with “I love you.”',
   preview: 'a little handwritten love, kept here for you.',
   signoff: '',
 }
 
 export const content = {
-  her: { name: 'Neha', nickname: 'Num Num' },
+  her: { name: 'Player 2', nickname: 'Player 2' },
 
   site: {
-    title: 'For My Num Num',
+    title: 'For My Player 2',
     tagline: 'a tiny universe I built, just for you 💗',
   },
 
@@ -255,7 +255,7 @@ export const content = {
           'Something flaky, something funny, something furry',
           'All three make your eyes light up ✨',
         ],
-        options: ['My shopping list', 'Num Num’s favorite things', 'Date ideas', 'Birthday gifts'],
+        options: ['My shopping list', 'Player 2’s favorite things', 'Date ideas', 'Birthday gifts'],
         answer: 1,
       },
       {
@@ -282,12 +282,12 @@ export const content = {
     {
       date: 'August 17th, 1999',
       emoji: '🎂',
-      title: 'Rajesh was born',
+      title: 'Player 1 was born',
     },
     {
       date: 'February 23rd, 2001',
       emoji: '💗',
-      title: 'Neha, my Num Num, was born',
+      title: 'Player 2, my Player 2, was born',
     },
     {
       date: 'April 3rd, 2026',
@@ -337,7 +337,7 @@ export const content = {
       title: 'Your first day at Amazon',
       detail: 'We walked to the office together.',
       image: 'assets/amazon-first-day.jpg',
-      imageAlt: 'Rajesh kissing Neha on the cheek on the walkway outside Amazon on her first morning, her backpack on',
+      imageAlt: 'Player 1 kissing Player 2 on the cheek on the walkway outside Amazon on her first morning, her backpack on',
       imageLabel: 'View first day photo',
     },
     {
@@ -345,7 +345,7 @@ export const content = {
       emoji: '🍌',
       title: 'Our first visit to the Amazon Spheres and Banana Stand',
       image: 'assets/amazon-spheres.jpg',
-      imageAlt: 'Neha and Rajesh smiling inside the Amazon Spheres, the green living wall behind them and her blue Amazon lanyard on',
+      imageAlt: 'Player 2 and Player 1 smiling inside the Amazon Spheres, the green living wall behind them and her blue Amazon lanyard on',
       imageLabel: 'View Spheres photo',
     },
     {
@@ -353,7 +353,7 @@ export const content = {
       emoji: '🧖‍♀️',
       title: 'Face masks as a couple and the Rahul Subramanian show',
       image: 'assets/face-masks.jpg',
-      imageAlt: 'Rajesh wearing a white sheet face mask, lying back with Neha smiling behind him',
+      imageAlt: 'Player 1 wearing a white sheet face mask, lying back with Player 2 smiling behind him',
       imageLabel: 'View face mask photo',
     },
     {
@@ -361,7 +361,7 @@ export const content = {
       emoji: '⛵',
       title: 'Our first ferry ride to Bainbridge Island',
       image: 'assets/ferry-bainbridge.jpg',
-      imageAlt: 'Rajesh and Neha in sunglasses on the ferry deck, the water and Bainbridge Island behind them',
+      imageAlt: 'Player 1 and Player 2 in sunglasses on the ferry deck, the water and Bainbridge Island behind them',
       imageLabel: 'View ferry photo',
     },
     {
@@ -370,7 +370,7 @@ export const content = {
       title: 'You celebrated my birthday',
       detail: 'With a Minion sticker on a pineapple-flavor eggless cake.',
       image: 'assets/birthday-weekend.jpg',
-      imageAlt: 'A birthday-weekend selfie of Neha and Rajesh at the grocery store',
+      imageAlt: 'A birthday-weekend selfie of Player 2 and Player 1 at the grocery store',
       imageLabel: 'View birthday photo',
       since: '2026-08-16',
       countLabel: 'since my birthday celebration',
@@ -378,16 +378,16 @@ export const content = {
     {
       date: 'August 22nd, 2026',
       emoji: '🥐',
-      title: 'A full Seattle date with my Num Num',
+      title: 'A full Seattle date with my Player 2',
       detail: 'Raspberry croissants at the farmers market, the Gum Wall and Pike Place Market, Cheesecake Factory, and Irumudi.',
       image: 'assets/seattle-date.jpg',
-      imageAlt: 'Rajesh and Neha at the restaurant table on their full Seattle date day, his arm around her',
+      imageAlt: 'Player 1 and Player 2 at the restaurant table on their full Seattle date day, his arm around her',
       imageLabel: 'View date photo',
     },
     {
       date: 'August 23rd, 2026',
       emoji: '🐕',
-      title: 'Num Num’s half birthday',
+      title: 'Player 2’s half birthday',
       detail: 'A little celebration for my favorite girl. 💗',
     },
     {
@@ -402,7 +402,7 @@ export const content = {
       title: 'We had our couple caricature drawn',
       detail: 'Then we spent the day together in the U-District.',
       image: 'assets/caricature.png',
-      imageAlt: 'Couple caricature of Rajesh and Neha with the Seattle skyline and Space Needle',
+      imageAlt: 'Couple caricature of Player 1 and Player 2 with the Seattle skyline and Space Needle',
       imageLabel: 'View caricature',
     },
     {
@@ -426,7 +426,7 @@ export const content = {
       emoji: '🪞',
       title: 'We visited the Museum of Illusions Seattle',
       image: 'assets/museum-of-illusions.jpg',
-      imageAlt: 'Rajesh and Neha posing at a pin wall in the Museum of Illusions Seattle',
+      imageAlt: 'Player 1 and Player 2 posing at a pin wall in the Museum of Illusions Seattle',
       imageLabel: 'View museum photo',
     },
     {
@@ -435,7 +435,7 @@ export const content = {
       title: 'Moonlight kayaking on Lake Union',
       detail: 'A night on the water with Sergio.',
       image: 'assets/lake-union-kayaking.jpg',
-      imageAlt: 'Neha, Rajesh, and Sergio kayaking under moonlight on Lake Union',
+      imageAlt: 'Player 2, Player 1, and Sergio kayaking under moonlight on Lake Union',
       imageLabel: 'View kayaking photo',
     },
     {
@@ -444,7 +444,7 @@ export const content = {
       title: 'Beneath the Streets and a movie date',
       detail: 'We explored Seattle underground, then watched Happy Journey together.',
       image: 'assets/beneath-the-streets.jpg',
-      imageAlt: 'Neha standing in the dim brick tunnels of Beneath the Streets, an arched doorway behind her',
+      imageAlt: 'Player 2 standing in the dim brick tunnels of Beneath the Streets, an arched doorway behind her',
       imageLabel: 'View underground photo',
     },
     {
@@ -464,7 +464,7 @@ export const content = {
       title: 'Columbia Center Skydeck',
       detail: 'Seattle shining below us from high above the city.',
       image: 'assets/columbia-center-skydeck.png',
-      imageAlt: 'Rajesh and Neha together at the Columbia Center Skydeck in Seattle',
+      imageAlt: 'Player 1 and Player 2 together at the Columbia Center Skydeck in Seattle',
       imageLabel: 'View Skydeck photo',
     },
     {
@@ -493,11 +493,11 @@ export const content = {
       images: [
         {
           image: 'assets/water-lantern-festival-picnic.jpg',
-          imageAlt: 'Neha and Rajesh having a picnic at the Water Lantern Festival, surrounded by autumn trees.',
+          imageAlt: 'Player 2 and Player 1 having a picnic at the Water Lantern Festival, surrounded by autumn trees.',
         },
         {
           image: 'assets/water-lantern-festival-night.jpg',
-          imageAlt: 'Neha and Rajesh together after dark beside their glowing decorated water lantern.',
+          imageAlt: 'Player 2 and Player 1 together after dark beside their glowing decorated water lantern.',
         },
       ],
       imageLabel: 'View festival photos',
@@ -514,7 +514,7 @@ export const content = {
         },
         {
           image: 'assets/snoqualmie-falls-selfie.jpg',
-          imageAlt: 'Neha and Rajesh smiling together at the falls, with the river rushing behind them.',
+          imageAlt: 'Player 2 and Player 1 smiling together at the falls, with the river rushing behind them.',
         },
         {
           image: 'assets/snoqualmie-falls-rental-car.jpg',
@@ -529,7 +529,7 @@ export const content = {
       title: 'Lunch at Jewel of India and a fall walk around UW',
       detail: 'We had lunch at Jewel of India, then roamed around UW and clicked some photos with the fall colors.',
       image: 'assets/uw-fall-colors.jpg',
-      imageAlt: 'Rajesh and Neha taking a wide-angle selfie at UW, surrounded by red, orange, and gold fall leaves.',
+      imageAlt: 'Player 1 and Player 2 taking a wide-angle selfie at UW, surrounded by red, orange, and gold fall leaves.',
       imageLabel: 'View UW photo',
     },
     {
@@ -544,7 +544,7 @@ export const content = {
       title: 'Jewel of India buffet and a Halloween wig',
       detail: 'Buffet at Jewel of India, then Halloween fun — you tried on a bright orange wig at the hat shop and looked adorable. 🧡',
       image: 'assets/halloween-orange-wig.jpg',
-      imageAlt: 'Neha trying on a bright orange Halloween wig at a hat shop, taking a mirror selfie with Rajesh smiling behind her.',
+      imageAlt: 'Player 2 trying on a bright orange Halloween wig at a hat shop, taking a mirror selfie with Player 1 smiling behind her.',
       imageLabel: 'View Halloween photo',
     },
     {
@@ -581,7 +581,7 @@ export const content = {
       date: 'November 25th, 2026',
       emoji: '🇯🇵',
       title: 'Your Japan trip',
-      detail: 'Nov 25th to 30th — you in Japan, papa. A pink kimono under the Tokyo Skytree, the thousand torii gates of Fushimi Inari, Kiyomizu-dera in Kyoto, mochi in Nara and dango everywhere. Senso-ji’s great lantern in Asakusa, chopsticks carved with our names — Rugved under the wave, Neha under Fuji — and you, in an inflatable suit, taking on a real sumo wrestler. You lived the postcard. ❤️',
+      detail: 'Nov 25th to 30th — you in Japan, papa. A pink kimono under the Tokyo Skytree, the thousand torii gates of Fushimi Inari, Kiyomizu-dera in Kyoto, mochi in Nara and dango everywhere. Senso-ji’s great lantern in Asakusa, chopsticks carved with our names — Rugved under the wave, Player 2 under Fuji — and you, in an inflatable suit, taking on a real sumo wrestler. You lived the postcard. ❤️',
       images: [
         { image: 'assets/japan-kimono-skytree-walk.jpg', imageAlt: 'You in a pink kimono walking a Tokyo street with the Skytree behind you' },
         { image: 'assets/japan-kimono-skytree-pose.jpg', imageAlt: 'You in your pink kimono holding your bag, Tokyo Skytree in the distance' },
@@ -598,7 +598,7 @@ export const content = {
         { image: 'assets/japan-hotel-mirror-plaid-skirt.jpg', imageAlt: 'Mirror selfie in your plaid skirt at the hotel' },
         { image: 'assets/japan-calligraphy-scroll.jpg', imageAlt: 'A calligraphy scroll with cherry blossoms and Mt Fuji' },
         { image: 'assets/japan-kyoto-goshuin-art.jpg', imageAlt: 'Kyoto temple art with your name written in Japanese' },
-        { image: 'assets/japan-chopsticks.jpg', imageAlt: 'Chopsticks carved with our names in Tokyo — Rugved under the great wave, Neha under Mt Fuji' },
+        { image: 'assets/japan-chopsticks.jpg', imageAlt: 'Chopsticks carved with our names in Tokyo — Rugved under the great wave, Player 2 under Mt Fuji' },
         { image: 'assets/japan-sumo-poster.jpg', imageAlt: 'You in an inflatable sumo suit, posing with the wrestlers after your bout in Tokyo', video: 'assets/japan-sumo-challenge.mp4' },
       ],
     },
@@ -732,7 +732,7 @@ export const content = {
     handwrittenLetter,
     {
       date: 'August 20, 2026 · 11:13 AM',
-      title: 'Thank You, My Num Num 💗',
+      title: 'Thank You, My Player 2 💗',
       body: `thank you for making me feel comfortable when i was at my lowest. thank you for taking care of me when i was at my worst. thank you for making my 27th birthday so memorable, for the gifts, and for all the time you’ve given me. 🥹🎂🎁
 
 i’m sorry for hurting your feelings and for not making you feel safe in this relationship. i promise to be a better boyfriend. i’ll try to be more honest and truthful with you, always. 🤍🫂
@@ -748,7 +748,7 @@ i love you, yaar. please be my pandhi forever. 🐷💞`,
 even when we have our odds, we have a cute way of blending them — a cute way of liking each other, loving each other, compromising for each other.`,
       signoff: 'my best, my love. i love you. 💗',
     },
-    // The last letter, kept again at the end of the archive at Rajesh's request.
+    // The last letter, kept again at the end of the archive at Player 1's request.
     { ...handwrittenLetter },
   ],
 

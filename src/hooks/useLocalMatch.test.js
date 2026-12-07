@@ -8,18 +8,18 @@ function memoryStorage() {
   const values = new Map()
   return { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }
 }
-const players = [{ id: 'rajesh', name: 'Rajesh', isBot: false }, { id: 'neha', name: 'Neha', isBot: false }]
+const players = [{ id: 'player-1', name: 'Player 1', isBot: false }, { id: 'player-2', name: 'Player 2', isBot: false }]
 
 test('local matches round-trip with independent game/version keys and explicit resets', () => {
   const storage = memoryStorage()
   const getStorage = () => storage
-  const key = 'numnum-match-ludo-v2'
+  const key = 'board-games-match-ludo-v2'
   const validate = match => isRaceMatch(match, 'ludo')
   const match = raceAction(newRace(players, 'ludo', () => 0), { type: 'roll' }, () => .99)
   assert.equal(writeLocalMatch(key, match, getStorage), null)
   assert.deepEqual(readLocalMatch(key, null, validate, getStorage), { value: match, error: null })
-  assert.equal(readLocalMatch('numnum-match-snakes-v2', null, validate, getStorage).value, null)
-  assert.equal(readLocalMatch('numnum-match-ludo-v1', null, validate, getStorage).value, null)
+  assert.equal(readLocalMatch('board-games-match-snakes-v2', null, validate, getStorage).value, null)
+  assert.equal(readLocalMatch('board-games-match-ludo-v1', null, validate, getStorage).value, null)
   writeLocalMatch(key, null, getStorage)
   assert.deepEqual(readLocalMatch(key, null, validate, getStorage), { value: null, error: null })
 })

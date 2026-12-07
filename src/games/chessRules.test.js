@@ -18,10 +18,10 @@ test('repetition counts the actual initial position rather than assuming a stand
   assert.equal(repetitionCount(game), 3)
 })
 test('saved chess matches retain claims, resignation, agreement and automatic results', () => {
-  for (const result of [null, 'Draw claimed', 'Draw by agreement', 'Rajesh wins by resignation', 'Neha wins by resignation']) {
+  for (const result of [null, 'Draw claimed', 'Draw by agreement', 'White wins by resignation', 'Black wins by resignation']) {
     assert.equal(isChessMatch({ moves: ['e4', 'e5'], result }), true)
   }
-  assert.equal(isChessMatch({ moves: ['f3', 'e5', 'g4', 'Qh4#'], result: 'Neha wins by checkmate' }), true)
+  assert.equal(isChessMatch({ moves: ['f3', 'e5', 'g4', 'Qh4#'], result: 'Black wins by checkmate' }), true)
   assert.equal(isChessMatch(null), false)
   assert.equal(isChessMatch({ moves: {}, result: null }), false)
   assert.equal(isChessMatch({ moves: [], result: 'not a result' }), false)
@@ -33,7 +33,7 @@ test('castling, en passant and checkmate are preserved', () => {
   const passant = restoreChess(['e4','a6','e5','d5','exd6'])
   assert.equal(passant.get('d5'),undefined)
   assert.equal(passant.get('d6').type,'p')
-  assert.equal(chessResult(restoreChess(['f3','e5','g4','Qh4#'])),'Neha wins by checkmate')
+  assert.equal(chessResult(restoreChess(['f3','e5','g4','Qh4#'])),'Black wins by checkmate')
 })
 test('all four promotion choices are legal and 75-move draw is automatic', () => {
   for (const promotion of ['q','r','b','n']) {

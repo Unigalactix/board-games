@@ -69,7 +69,7 @@ export default function RiddleGate() {
       <div className="hidden border-r border-[#e4dde0] p-12 lg:flex lg:flex-col lg:justify-between">
         <div className="flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-lg bg-ink font-display text-xl text-white">N</span>
-          <span className="font-display text-xl text-ink">For My Num Num</span>
+          <span className="font-display text-xl text-ink">For My Player 2</span>
         </div>
         <div className="max-w-xl">
           <p className="editorial-label">A private keepsake</p>
@@ -78,7 +78,7 @@ export default function RiddleGate() {
           </p>
           <div className="mt-10 h-px w-24 bg-wine" />
         </div>
-        <p className="text-sm text-muted">Rajesh & Neha · 2026</p>
+        <p className="text-sm text-muted">Player 1 & Player 2 · 2026</p>
       </div>
 
       <div className="flex items-center justify-center p-5 sm:p-10">

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { RotateCcw, RefreshCw, Flag, Handshake } from 'lucide-react'
 import { useSound } from '../hooks/useSound'
 import { useLocalMatch } from '../hooks/useLocalMatch'
@@ -22,15 +22,33 @@ const PIECES = {
 }
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
 
-function statusFor(game) {
-  const currentName = game.turn() === 'w' ? 'Rajesh' : 'Neha'
+const NAMES_KEY = 'board-games-chess-names-v1'
+
+function readNames() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(NAMES_KEY) || 'null')
+    if (saved && typeof saved.w === 'string' && typeof saved.b === 'string') return saved
+  } catch { /* fall through to defaults */ }
+  return { w: 'Player 1', b: 'Player 2' }
+}
+
+function statusFor(game, names) {
   if (chessResult(game)) return chessResult(game)
-  return `${currentName} to move${game.inCheck() ? ' — check!' : ''}`
+  return `${names[game.turn()]} to move${game.inCheck() ? ' — check!' : ''}`
+}
+
+function namedResult(result, names) {
+  if (!result) return result
+  return result.replace(/^(White|Black)/, (side) => `${names[side === 'White' ? 'w' : 'b']} (${side})`)
 }
 
 export default function CoupleChess() {
   const play = useSound()
   const [match, setMatch, storageError] = useLocalMatch('chess', { moves: [], result: null }, 1, isChessMatch)
+  const [names, setNames] = useState(readNames)
+  useEffect(() => {
+    try { localStorage.setItem(NAMES_KEY, JSON.stringify(names)) } catch { /* private mode */ }
+  }, [names])
   const [selected, setSelected] = useState(null)
   const [promotion, setPromotion] = useState(null)
   const [dialog, setDialog] = useState(null)
@@ -106,8 +124,8 @@ export default function CoupleChess() {
       {storageError && <p role="alert" className="mb-4 text-sm text-wine">{storageError}</p>}
       <div className="flex flex-wrap items-center justify-between gap-3 text-left">
         <div>
-          <p className="editorial-label">Couple match</p>
-          <p className="mt-1 font-display text-2xl text-ink" role="status">{match.result || statusFor(game)}</p>
+          <p className="editorial-label">Local match</p>
+          <p className="mt-1 font-display text-2xl text-ink" role="status">{namedResult(match.result, names) || statusFor(game, names)}</p>
         </div>
         <div className="flex items-center gap-2">
           <button className="icon-button" title="Flip board" aria-label="Flip board" onClick={() => setFlipped(!flipped)}>
@@ -121,8 +139,8 @@ export default function CoupleChess() {
 
       <div className="mx-auto mt-6 grid max-w-3xl gap-3 sm:grid-cols-2" aria-label="Players">
         {[
-          { id: 'rajesh', name: 'Rajesh', color: '#8f4058', side: 'w', sideLabel: 'White' },
-          { id: 'neha', name: 'Neha', color: '#71867a', side: 'b', sideLabel: 'Black' },
+          { id: 'player-1', name: names.w, color: '#8f4058', side: 'w', sideLabel: 'White' },
+          { id: 'player-2', name: names.b, color: '#71867a', side: 'b', sideLabel: 'Black' },
         ].map((seat) => {
           const active = !finished && game.turn() === seat.side
           const lead = material[seat.side] - material[seat.side === 'w' ? 'b' : 'w']
@@ -131,7 +149,12 @@ export default function CoupleChess() {
               <PlayerAvatar player={seat} size={38} decorative />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold text-ink">
-                  {seat.name} · {seat.sideLabel}
+                  <input
+                    value={seat.name}
+                    onChange={(event) => setNames((current) => ({ ...current, [seat.side]: event.target.value }))}
+                    aria-label={`${seat.sideLabel} player's name`}
+                    className="w-28 rounded border border-transparent bg-transparent px-1 font-bold text-ink hover:border-[#e4dde0] focus:border-[#8f4058]"
+                  /> · {seat.sideLabel}
                   {active && <span className="ml-2 text-[11px] font-bold uppercase tracking-wider" style={{ color: seat.color }}>To move</span>}
                   {lead > 0 && <span className="ml-2 text-[11px] font-bold uppercase tracking-wider text-muted">+{lead}</span>}
                 </p>
@@ -189,7 +212,7 @@ export default function CoupleChess() {
       <Modal open={!!promotion} onClose={() => setPromotion(null)}><h2 className="font-display text-2xl">Promote pawn</h2><div className="mt-5 flex gap-3">{[['q', 'Queen'], ['r', 'Rook'], ['b', 'Bishop'], ['n', 'Knight']].map(([piece, name]) => <button key={piece} className="btn-ghost text-3xl" aria-label={`Promote to ${name}`} title={name} onClick={() => commitMove({ ...promotion, promotion: piece })}>{PIECES[`${game.turn()}${piece}`]}</button>)}</div></Modal>
       <Modal open={!!dialog} onClose={() => setDialog(null)}><h2 className="font-display text-2xl">{dialog === 'restart' ? 'Start a new match?' : dialog === 'resign' ? 'Resign this match?' : 'Does your opponent accept the draw?'}</h2><div className="mt-5 flex gap-3"><button className="btn-ghost" onClick={() => setDialog(null)}>Cancel</button><button className="btn" onClick={() => {
         if (dialog === 'restart') restart()
-        else { setMatch({ ...match, result: dialog === 'draw' ? 'Draw by agreement' : `${game.turn() === 'w' ? 'Neha' : 'Rajesh'} wins by resignation` }, match); setDialog(null) }
+        else { setMatch({ ...match, result: dialog === 'draw' ? 'Draw by agreement' : `${game.turn() === 'w' ? 'Black' : 'White'} wins by resignation` }, match); setDialog(null) }
       }}>Confirm</button></div></Modal>
     </div>
   )

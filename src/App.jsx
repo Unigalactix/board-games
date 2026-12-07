@@ -48,7 +48,7 @@ const COUPLE_GAMES = [
   { id: 'couple-snakes', title: 'Snakes & Ladders', emoji: '🐍', blurb: 'Climb every ladder, dodge every snake. Now for 2–4 players.' },
 ]
 
-// The little games are hidden from the hub for now (Rajesh, 2026-12-06) —
+// The little games are hidden from the hub for now (2026-12-06) —
 // the code and routes stay in place so they can be switched back on later.
 const SHOW_LITTLE_GAMES = false
 
@@ -71,7 +71,7 @@ const LITTLE_GAMES = [
 ]
 
 const ALL_GAMES = [...COUPLE_GAMES, ...LITTLE_GAMES]
-const COMPLETED_KEY = 'couple-games-completed-v1'
+const COMPLETED_KEY = 'board-games-completed-v1'
 
 function readCompleted() {
   try {
@@ -161,9 +161,9 @@ export default function App() {
     <div className="mx-auto min-h-screen w-full max-w-5xl px-4 pb-16 sm:px-6">
       <header className="pt-10 pb-6 text-center">
         <div className="text-5xl" aria-hidden="true">🎮</div>
-        <h1 className="font-display mt-3 text-4xl sm:text-5xl">Couple Games</h1>
+        <h1 className="font-display mt-3 text-4xl sm:text-5xl">Board Games</h1>
         <p className="mx-auto mt-2 max-w-xl text-sm sm:text-base opacity-80">
-          A little arcade for two. The board games we play together, now with
+          A little arcade of board games. The classics we play together, now with
           room for two more at the table.
         </p>
         {!ActiveGame && (
@@ -218,7 +218,7 @@ export default function App() {
       )}
 
       <footer className="mt-14 text-center text-xs opacity-60">
-        Made with 💗 — every game here first appeared on For My Num Num.
+        Made with 💗 for game night.
       </footer>
     </div>
   )

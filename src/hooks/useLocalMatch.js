@@ -33,7 +33,7 @@ export function changeLocalMatch(state, key, change, expected, storage) {
 }
 
 export function useLocalMatch(game, initial, version = 1, validate = () => true) {
-  const key = `numnum-match-${game}-v${version}`
+  const key = `board-games-match-${game}-v${version}`
   const [state, setState] = useState(() => ({ key, ...readLocalMatch(key, initial, validate) }))
   const latest = useRef(state)
   let current = state

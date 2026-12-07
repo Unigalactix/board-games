@@ -90,6 +90,6 @@ export const useStore = create(
           cycleStartedAt: Date.now(),
         })),
     }),
-    { name: 'couple-games-progress-v1' },
+    { name: 'board-games-progress-v1' },
   ),
 )
