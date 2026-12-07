@@ -35,6 +35,13 @@
   leaving ends the game), no reconnects or saved online games, chess has
   no bots and freezes if a player leaves. The protocol is covered by
   `protocol.test.js` over an in-memory transport.
+- Invite links (added 2026-12-06): the lobby's "Share invite link" button
+  shares `<site>#/<game-id>?room=<CODE>` (`src/online/invite.js`) — the
+  phone's native share sheet where available (WhatsApp, Messages, …),
+  clipboard copy as fallback. Opening the link lands on that game in
+  Online room mode with the code prefilled and an invite banner; the
+  guest only types their name and taps Join. The code rides inside the
+  hash so Pages serves it like any other game link.
 - Every game screen carries a "How to play" section
   (`src/components/HowToPlay.jsx`) and the online setup explains how
   rooms work — keep instructions in sync when rules or flows change.

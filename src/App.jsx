@@ -22,6 +22,7 @@ import HowToPlay from './components/HowToPlay'
 import { useRoom } from './online/useRoom.js'
 import { GAME_CONFIGS } from './online/gameConfigs.js'
 import { OnlineSetup, OnlineLobby, OnlineClosed } from './online/OnlinePanel.jsx'
+import { parseInviteCode } from './online/invite.js'
 
 const GAME_COMPONENTS = {
   memory: MemoryMatch,
@@ -86,18 +87,24 @@ function readCompleted() {
 }
 
 function routeFromHash() {
-  const id = window.location.hash.replace(/^#\/?/, '')
+  const id = window.location.hash.replace(/^#\/?/, '').split('?')[0]
   return GAME_COMPONENTS[id] ? id : null
+}
+
+function inviteFromHash() {
+  return parseInviteCode(window.location.hash)
 }
 
 export default function App() {
   const [activeId, setActiveId] = useState(routeFromHash)
+  const [inviteCode, setInviteCode] = useState(inviteFromHash)
   const [completed, setCompleted] = useState(readCompleted)
   const [justFinished, setJustFinished] = useState(null)
 
   useEffect(() => {
     const onHash = () => {
       setActiveId(routeFromHash())
+      setInviteCode(inviteFromHash())
       setJustFinished(null)
       window.scrollTo({ top: 0, behavior: 'auto' })
     }
@@ -198,7 +205,7 @@ export default function App() {
             </div>
           ) : (
             <div className="game-shell surface rounded-2xl p-5 sm:p-8">
-              <GameScreen gameId={activeId} onComplete={handleComplete(activeId)} />
+              <GameScreen gameId={activeId} inviteCode={inviteCode} onComplete={handleComplete(activeId)} />
             </div>
           )}
         </main>
@@ -246,8 +253,8 @@ export default function App() {
   )
 }
 
-function GameScreen({ gameId, onComplete }) {
-  const [mode, setMode] = useState('local')
+function GameScreen({ gameId, inviteCode = null, onComplete }) {
+  const [mode, setMode] = useState(() => (inviteCode ? 'online' : 'local'))
   const room = useRoom(gameId)
   const Game = GAME_COMPONENTS[gameId]
   const canOnline = gameId in GAME_CONFIGS
@@ -275,7 +282,7 @@ function GameScreen({ gameId, onComplete }) {
       {mode === 'local' || !canOnline ? (
         <Game onComplete={onComplete} />
       ) : room.phase === 'lobby' ? (
-        <OnlineLobby room={room} />
+        <OnlineLobby room={room} gameId={gameId} />
       ) : room.phase === 'closed' ? (
         <OnlineClosed room={room} />
       ) : room.phase === 'playing' ? (
@@ -289,7 +296,7 @@ function GameScreen({ gameId, onComplete }) {
           <p role="status" className="text-sm text-muted">Starting the game…</p>
         )
       ) : (
-        <OnlineSetup room={room} />
+        <OnlineSetup room={room} inviteCode={inviteCode} />
       )}
       <HowToPlay gameId={gameId} />
     </div>

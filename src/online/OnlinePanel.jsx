@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Bot, Copy, Crown, Play, Trash2, Users } from 'lucide-react'
+import { Bot, Copy, Crown, Play, Share2, Trash2, Users } from 'lucide-react'
 import PlayerAvatar from '../components/PlayerAvatar'
 import { PLAYER_COLORS } from './gameConfigs.js'
+import { inviteLink } from './invite.js'
 
 const NAME_KEY = 'board-games-player-name'
 
@@ -13,12 +14,17 @@ function rememberName(name) {
   try { localStorage.setItem(NAME_KEY, name) } catch { /* private mode */ }
 }
 
-export function OnlineSetup({ room }) {
+export function OnlineSetup({ room, inviteCode = null }) {
   const [name, setName] = useState(savedName)
-  const [code, setCode] = useState('')
+  const [code, setCode] = useState(inviteCode || '')
   const busy = room.phase === 'connecting'
   return (
     <div>
+      {inviteCode && (
+        <p role="status" className="mb-4 rounded-lg border px-3 py-2 text-sm text-muted">
+          🎉 You've been invited to room <strong className="tracking-[.2em] text-ink">{inviteCode}</strong> — the code is filled in below. Just enter your name and tap <strong>Join room</strong>.
+        </p>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <section className="surface rounded-xl p-5">
           <h3 className="font-display text-xl text-ink">Create a room</h3>
@@ -53,7 +59,7 @@ export function OnlineSetup({ room }) {
         <summary className="cursor-pointer font-display text-lg text-ink">How online play works</summary>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-muted">
           <li>One player creates a room and gets a 4-letter code.</li>
-          <li>Friends open this page on their own phones or computers, choose "Online room", and join with the code.</li>
+          <li>The host taps "Share invite link" in the lobby and sends it through WhatsApp, Messages or any other app — the link opens this game with the room code already filled in, so friends just enter their name and join. Typing the code by hand works too.</li>
           <li>The host can add bots to fill empty seats, then presses Start game.</li>
           <li>Turns are enforced by the host's device: only the player whose turn it is can move, and everyone sees the same board.</li>
           <li>The host needs to keep the room open on their device — if the host leaves, the game ends. If a guest drops out mid-game, a bot takes their seat where the game allows it.</li>
@@ -63,11 +69,33 @@ export function OnlineSetup({ room }) {
   )
 }
 
-export function OnlineLobby({ room }) {
+export function OnlineLobby({ room, gameId }) {
   const { config, roster } = room
   const isHost = room.role === 'host'
   const canStart = roster.length >= config.minPlayers
   const [copied, setCopied] = useState(false)
+  const [shared, setShared] = useState(false)
+
+  const shareInvite = async () => {
+    const url = inviteLink(gameId, room.code, window.location.href)
+    const text = `Join my ${config.title} game! Tap the link, enter your name and you're in. (Room code ${room.code}, in case it asks.)`
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `${config.title} — join my room`, text, url })
+        return
+      } catch (err) {
+        if (err && err.name === 'AbortError') return // user closed the share sheet
+        /* any other failure falls through to copying the link */
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`)
+      setShared(true)
+    } catch {
+      setShared(false)
+    }
+  }
+
   return (
     <div className="surface rounded-xl p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -75,10 +103,19 @@ export function OnlineLobby({ room }) {
           <p className="editorial-label">Room code — share it with your friends</p>
           <p className="font-display text-4xl tracking-[.25em] text-ink">{room.code}</p>
         </div>
-        <button className="btn-ghost" onClick={() => { navigator.clipboard?.writeText(room.code); setCopied(true) }}>
-          <Copy size={16} />{copied ? 'Copied' : 'Copy code'}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn" onClick={shareInvite}>
+            <Share2 size={16} />Share invite link
+          </button>
+          <button className="btn-ghost" onClick={() => { navigator.clipboard?.writeText(room.code); setCopied(true) }}>
+            <Copy size={16} />{copied ? 'Copied' : 'Copy code'}
+          </button>
+        </div>
       </div>
+      <p className="mt-2 text-sm text-muted">
+        The invite link opens this game with the code already filled in — your friends just enter their name and tap Join.
+        {shared && ' Link copied — paste it into any chat.'}
+      </p>
       <ul className="mt-5 space-y-2" aria-label="Players in the room">
         {roster.map((entry, index) => (
           <li key={entry.seat} className="flex items-center gap-3 rounded-lg border px-3 py-2">
