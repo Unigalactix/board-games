@@ -53,7 +53,7 @@ export function OnlineSetup({ room, inviteCode = null }) {
           </button>
         </section>
       </div>
-      {room.phase === 'connecting' && <p role="status" className="mt-4 text-sm text-muted">Connecting to the room service…</p>}
+      {room.phase === 'connecting' && <p role="status" className="mt-4 text-sm text-muted">Looking for the room… this can take a few seconds. Make sure the host still has the room open on their device.</p>}
       {room.error && <p role="alert" className="mt-4 text-sm text-wine">{room.error}</p>}
       <details className="surface mt-5 rounded-xl p-4" open>
         <summary className="cursor-pointer font-display text-lg text-ink">How online play works</summary>
@@ -115,6 +115,9 @@ export function OnlineLobby({ room, gameId }) {
       <p className="mt-2 text-sm text-muted">
         The invite link opens this game with the code already filled in — your friends just enter their name and tap Join.
         {shared && ' Link copied — paste it into any chat.'}
+      </p>
+      <p className="mt-1 text-sm text-muted">
+        📌 Keep this page open while friends join. If you switch to another app to send the link, come back here — the room reconnects by itself.
       </p>
       <ul className="mt-5 space-y-2" aria-label="Players in the room">
         {roster.map((entry, index) => (

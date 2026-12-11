@@ -35,6 +35,14 @@
   leaving ends the game), no reconnects or saved online games, chess has
   no bots and freezes if a player leaves. The protocol is covered by
   `protocol.test.js` over an in-memory transport.
+- Join resilience (fixed 2026-12-10 after a real-device join failed with
+  "No room with that code"): the host tab gets backgrounded when the host
+  switches apps to send the invite, dropping its broker socket and
+  silently unregistering the room. `peerTransport.js` therefore
+  auto-reconnects the host to the broker on socket drop and on
+  visibilitychange, and guests retry joining for ~45 s instead of
+  failing on the first `peer-unavailable`. The lobby tells the host to
+  keep the page open / come back after sharing.
 - Invite links (added 2026-12-06): the lobby's "Share invite link" button
   shares `<site>#/<game-id>?room=<CODE>` (`src/online/invite.js`) — the
   phone's native share sheet where available (WhatsApp, Messages, …),
